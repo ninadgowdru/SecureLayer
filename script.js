@@ -167,40 +167,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-// Threat Ticker Logic
-const initTicker = () => {
-    const tickerContainer = document.getElementById('threat-ticker');
-    if (!tickerContainer) return;
-
-    // Realistic recent high-profile CVEs for the demo
-    const threats = [
-        { cve: 'CVE-2024-21626', desc: 'Runc container breakout vulnerability', severity: 'critical' },
-        { cve: 'CVE-2024-3094', desc: 'XZ Utils backdoor discovered in SSH', severity: 'critical' },
-        { cve: 'CVE-2023-46805', desc: 'Ivanti Connect Secure authentication bypass', severity: 'high' },
-        { cve: 'CVE-2024-21412', desc: 'Windows SmartScreen security feature bypass', severity: 'high' },
-        { cve: 'CVE-2023-4863', desc: 'WebP heap buffer overflow', severity: 'critical' },
-        { cve: 'CVE-2024-23897', desc: 'Jenkins arbitrary file read vulnerability', severity: 'medium' }
-    ];
-
-    let html = '';
-    // Duplicate the list twice to ensure smooth scrolling loop without gap
-    const displayThreats = [...threats, ...threats];
-    
-    displayThreats.forEach(t => {
-        let severityText = t.severity.toUpperCase();
-        html += `
-            <div class="ticker-item">
-                <span class="ticker-severity severity-${t.severity}">${severityText}</span>
-                <span style="color: white; margin-right: 6px;">${t.cve}:</span> ${t.desc}
-            </div>
-        `;
-    });
-
-    tickerContainer.innerHTML = html;
-};
-document.addEventListener('DOMContentLoaded', initTicker);
-
-
 // Attack Surface Diagram Logic
 const initAttackSurface = () => {
     const nodes = document.querySelectorAll('.as-node');
