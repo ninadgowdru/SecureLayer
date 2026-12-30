@@ -38,21 +38,52 @@ document.addEventListener('DOMContentLoaded', () => {
     navOverlay?.addEventListener('click', closeDrawer);
 
     // ============================================
-    /// ============================================
-    // FORM SUCCESS HANDLER
+    // FORM SUBMISSION & SUCCESS HANDLER
     // ============================================
-    if (window.location.search.includes('success=true')) {
-        const form = document.getElementById('contact-form');
-        if (form) {
-            form.innerHTML = `
-                <div style="text-align:center; padding: 40px 20px;">
-                    <i class="fa-solid fa-circle-check" style="font-size: 4rem; color: #22c55e; margin-bottom: 24px;"></i>
-                    <h3 style="font-size: 1.75rem; margin-bottom: 12px;">We've received your message!</h3>
-                    <p style="color: var(--text-light); font-size: 1.1rem; line-height: 1.6;">Someone from our security team will review your request and communicate with you within 24 hours.</p>
-                </div>
-            `;
-        }
+    const contactForm = document.getElementById('contact-form');
+    const contactSuccessHtml = `
+        <div style="text-align:center; padding: 40px 20px;">
+            <i class="fa-solid fa-circle-check" style="font-size: 4rem; color: #22c55e; margin-bottom: 24px;"></i>
+            <h3 style="font-size: 1.75rem; margin-bottom: 12px;">We've received your message!</h3>
+            <p style="color: var(--text-light); font-size: 1.1rem; line-height: 1.6;">Someone from our security team will review your request and communicate with you within 24 hours.</p>
+        </div>
+    `;
+
+    if (window.location.search.includes('success=true') && contactForm) {
+        contactForm.innerHTML = contactSuccessHtml;
     }
+
+    contactForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        const originalBtnHtml = submitBtn.innerHTML;
+        let errorEl = contactForm.querySelector('.form-error-msg');
+        if (errorEl) errorEl.remove();
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = 'Sending... <i class="fa-solid fa-spinner fa-spin" style="margin-left:8px;"></i>';
+
+        try {
+            const response = await fetch('https://formsubmit.co/ajax/ninadgowda777@gmail.com', {
+                method: 'POST',
+                body: new FormData(contactForm),
+                headers: { 'Accept': 'application/json' }
+            });
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok || data.success === 'false') {
+                throw new Error(data.message || 'Submission failed');
+            }
+            contactForm.innerHTML = contactSuccessHtml;
+        } catch (err) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnHtml;
+            errorEl = document.createElement('p');
+            errorEl.className = 'form-error-msg';
+            errorEl.style.cssText = 'color: #dc2626; font-size: 0.9rem; margin-top: 12px; text-align: center;';
+            errorEl.innerHTML = 'Unable to send message right now. Please email us directly at <a href="mailto:contact@securelayer.in" style="color: var(--primary-color); text-decoration: underline;">contact@securelayer.in</a>.';
+            contactForm.appendChild(errorEl);
+        }
+    });
 
     // ============================================
     // SMOOTH SCROLLING

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /blog/
+Disallow: /blog.html
+
+Sitemap: https://securelayer.in/sitemap.xml

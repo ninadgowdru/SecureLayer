@@ -2312,6 +2312,26 @@ a {
 .testimonial-marquee-track:hover {
     animation-play-state: paused;
 }
+.testimonial-grid .testimonial-card {
+    width: 100%;
+}
+
+.industry-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+}
+
+.industry-grid .testimonial-card {
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .industry-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 .testimonial-card {
     width: 380px;
     white-space: normal;
